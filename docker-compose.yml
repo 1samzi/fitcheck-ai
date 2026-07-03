@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: outfit-analyzer-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-outfit_analyzer}
+      POSTGRES_USER: ${POSTGRES_USER:-outfit_analyzer}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-outfit_analyzer}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-outfit_analyzer} -d ${POSTGRES_DB:-outfit_analyzer}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres-data:
+
