@@ -28,7 +28,9 @@ spring:
 app:
   cors:
     allowed-origins: ${FRONTEND_ORIGIN:http://localhost:5173,http://127.0.0.1:5173}
+    allowed-origin-patterns: ${FRONTEND_ORIGIN_PATTERNS:http://localhost:*,http://127.0.0.1:*,http://10.*:*}
   upload-dir: ${UPLOAD_DIR:../uploads}
   ai:
     api-key: ${AI_API_KEY:}
     model: ${AI_MODEL:gpt-4o-mini}
+    provider: ${AI_PROVIDER:mock}

@@ -1,9 +1,9 @@
 package com.outfitanalyzer.image;
 
 import com.outfitanalyzer.analysis.AiVisionResult;
-import com.outfitanalyzer.analysis.AiVisionService;
 import com.outfitanalyzer.analysis.OutfitAnalysis;
 import com.outfitanalyzer.analysis.OutfitAnalysisRepository;
+import com.outfitanalyzer.analysis.OutfitVisionClient;
 import com.outfitanalyzer.common.NotFoundException;
 import com.outfitanalyzer.correction.UserCorrection;
 import com.outfitanalyzer.correction.UserCorrectionRepository;
@@ -26,7 +26,7 @@ public class ImageService {
     private final OutfitAnalysisRepository analysisRepository;
     private final UserCorrectionRepository correctionRepository;
     private final DefaultUserService defaultUserService;
-    private final AiVisionService aiVisionService;
+    private final OutfitVisionClient visionClient;
 
     public ImageService(
             ImageStorageService storageService,
@@ -34,14 +34,14 @@ public class ImageService {
             OutfitAnalysisRepository analysisRepository,
             UserCorrectionRepository correctionRepository,
             DefaultUserService defaultUserService,
-            AiVisionService aiVisionService
+            OutfitVisionClient visionClient
     ) {
         this.storageService = storageService;
         this.imageRepository = imageRepository;
         this.analysisRepository = analysisRepository;
         this.correctionRepository = correctionRepository;
         this.defaultUserService = defaultUserService;
-        this.aiVisionService = aiVisionService;
+        this.visionClient = visionClient;
     }
 
     @Transactional
@@ -61,7 +61,7 @@ public class ImageService {
     @Transactional
     public OutfitAnalysis analyze(Long imageId) {
         ImageRecord image = getImage(imageId);
-        AiVisionResult result = aiVisionService.analyze(Path.of(image.getFilePath()), image.getContentType());
+        AiVisionResult result = visionClient.analyze(Path.of(image.getFilePath()), image.getContentType());
         return analysisRepository.save(new OutfitAnalysis(image, result.description(), result.rawResponse()));
     }
 

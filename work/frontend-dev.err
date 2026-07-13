@@ -1,1 +1,5 @@
 $ vite --host 0.0.0.0 --port 5173
+[2m4:52:36 p.m.[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/images/upload[39m
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1142:49)
+    at afterConnectMultiple (node:net:1723:7)

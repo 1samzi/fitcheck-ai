@@ -13,11 +13,13 @@ import java.time.Duration;
 import java.util.Base64;
 import java.util.Map;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
 @Service
-public class AiVisionService {
+@ConditionalOnProperty(name = "app.ai.provider", havingValue = "openai")
+public class OpenAiVisionClient implements OutfitVisionClient {
     private static final String PROMPT = """
             Describe only the visible clothing and accessories in this image.
             If an item is not visible, return "not visible" instead of guessing.
@@ -39,7 +41,7 @@ public class AiVisionService {
     private final String apiKey;
     private final String model;
 
-    public AiVisionService(
+    public OpenAiVisionClient(
             ObjectMapper objectMapper,
             @Value("${app.ai.api-key}") String apiKey,
             @Value("${app.ai.model}") String model
